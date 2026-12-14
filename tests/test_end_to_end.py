@@ -70,7 +70,14 @@ def test_jupyter(profila_setup: Any) -> None:
     Test rendering a Jupyter notebook that profiles with profila.
     """
     output = check_output(
-        ["jupyter-nbconvert", "scripts_for_tests/test.ipynb", "--execute", "--to", "markdown", "--stdout"],
+        [
+            "jupyter-nbconvert",
+            "scripts_for_tests/test.ipynb",
+            "--execute",
+            "--to",
+            "markdown",
+            "--stdout",
+        ],
         encoding="utf-8",
     )
     assert "% non-Numba samples" in output

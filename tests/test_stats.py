@@ -2,7 +2,6 @@
 Tests for ``profila._stats``.
 """
 
-
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
