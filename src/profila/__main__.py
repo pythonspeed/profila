@@ -2,28 +2,28 @@
 Run Profila as a command-line tool.
 """
 
-from argparse import ArgumentParser, REMAINDER, RawDescriptionHelpFormatter, Namespace
 import asyncio
-from asyncio.subprocess import Process
-from dataclasses import asdict
 import json
 import os
-from platform import machine
 import subprocess
 import sys
 import tarfile
+from argparse import REMAINDER, ArgumentParser, Namespace, RawDescriptionHelpFormatter
+from asyncio.subprocess import Process
+from dataclasses import asdict
+from platform import machine
 from tempfile import TemporaryFile
 from urllib.request import urlopen
 
 from ._gdb import (
-    run_subprocess,
-    read_samples,
+    GDB_PATH,
     attach_subprocess,
     exit_subprocess,
-    GDB_PATH,
+    read_samples,
+    run_subprocess,
 )
-from ._stats import Stats
 from ._render import render_text
+from ._stats import Stats
 
 PARSER = ArgumentParser(prog="profila", description="A profiler for Numba.")
 SUBPARSERS = PARSER.add_subparsers()
@@ -183,12 +183,13 @@ def setup_command(args: Namespace) -> None:
             f.write(urlopen(microconda_url).read())
             f.seek(0, 0)
             os.makedirs(STORAGE_PATH)
-            tarfile.open(fileobj=f).extract("bin/micromamba", STORAGE_PATH)
+            with tarfile.open(fileobj=f) as tf:
+                tf.extract("bin/micromamba", STORAGE_PATH)
     os.chmod(MICROMAMBA_PATH, 0o775)
     env = os.environ.copy()
     # Ensure existing Conda environment doesn't break things:
     for key in list(env.keys()):
-        if key.startswith("CONDA_") or key.startswith("MAMBA_"):
+        if key.startswith(("CONDA_", "MAMBA_")):
             env.pop(key)
     env["MAMBA_ROOT_PREFIX"] = STORAGE_PATH
     subprocess.check_call(

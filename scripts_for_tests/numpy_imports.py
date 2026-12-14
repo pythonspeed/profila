@@ -1,7 +1,5 @@
 import numpy as np
-
 from numba import njit
-
 
 DATA = np.random.random((1_000_000,))
 
