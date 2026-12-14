@@ -2,13 +2,12 @@
 Tests for ``profila._stats``.
 """
 
-from typing import Optional
-from hypothesis import given, strategies as st
-
-from profila._stats import Stats
-from profila._gdb import Frame
-
 import pytest
+from hypothesis import given
+from hypothesis import strategies as st
+
+from profila._gdb import Frame
+from profila._stats import Stats
 
 
 @given(
@@ -29,7 +28,7 @@ import pytest
         max_size=20,
     ),
 )
-def test_create_stats(samples: list[Optional[list[Frame]]]) -> None:
+def test_create_stats(samples: list[list[Frame] | None]) -> None:
     """
     A list of ``Frame`` or ``None`` added to a ``Stats`` are processed
     creately.

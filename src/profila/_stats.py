@@ -4,7 +4,7 @@ Aggregate call stacks.
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from typing import Optional
+
 from ._gdb import Frame
 
 
@@ -53,7 +53,7 @@ class Stats:
             result += sum(line_counts.values())
         return result
 
-    def add_sample(self, sample: Optional[list[Frame]]) -> None:
+    def add_sample(self, sample: list[Frame] | None) -> None:
         """
         Add a sample.
         """

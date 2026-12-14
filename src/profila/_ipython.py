@@ -4,16 +4,16 @@ IPython/Jupyter magics.
 
 import ctypes
 import json
-import sys
 import os
-from subprocess import Popen, PIPE
+import sys
+from subprocess import PIPE, Popen
 from time import time
 
-from ._stats import FinalStats
-from ._render import render_text
+from IPython.core.magic import Magics, cell_magic, magics_class
+from IPython.display import Markdown, display
 
-from IPython.core.magic import Magics, magics_class, cell_magic
-from IPython.display import display, Markdown
+from ._render import render_text
+from ._stats import FinalStats
 
 libc = ctypes.CDLL("libc.so.6")
 prctl = libc.prctl

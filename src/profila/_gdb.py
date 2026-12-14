@@ -10,14 +10,14 @@ TODO: Currently only profiles the main thread.
 """
 
 import asyncio
+import os
+import sys
 from asyncio.subprocess import Process
 from collections.abc import AsyncIterable
 from dataclasses import dataclass
-import os
 from shlex import quote
 from time import time
-from typing import Optional, cast
-import sys
+from typing import cast
 
 from pygdbmi.gdbmiparser import parse_response
 
@@ -30,7 +30,7 @@ class Frame:
     line: int
 
 
-async def _read(process: Process) -> Optional[dict[str, object]]:
+async def _read(process: Process) -> dict[str, object] | None:
     assert process.stdout is not None
     data_bytes = await process.stdout.readline()
     if process.returncode is not None:
@@ -38,12 +38,12 @@ async def _read(process: Process) -> Optional[dict[str, object]]:
     data = data_bytes.decode("utf-8").rstrip()
     try:
         return cast(dict[str, object], parse_response(data))
-    except Exception as e:
+    except Exception as e:  # noqa
         print("ERROR PARSING GDB MESSAGE:", e, file=sys.stderr)
         return None
 
 
-async def _sample(process: Process) -> AsyncIterable[Optional[list[Frame]]]:
+async def _sample(process: Process) -> AsyncIterable[list[Frame] | None]:
     assert process.stdin is not None
     while True:
         start = time()
@@ -92,7 +92,7 @@ async def _read_until_done(process: Process) -> dict[str, object]:
             raise ProcessExited()
 
 
-async def read_samples(process: Process) -> AsyncIterable[Optional[list[Frame]]]:
+async def read_samples(process: Process) -> AsyncIterable[list[Frame] | None]:
     """
     Return async iterable of samples read from the process.
 
@@ -129,7 +129,7 @@ async def run_subprocess(
 
     process.stdin.write(b"-gdb-set mi-async\n")
     await _read_until_done(process)
-    process.stdin.write(f"-file-exec-file {quote(sys.executable)}\n".encode("utf-8"))
+    process.stdin.write(f"-file-exec-file {quote(sys.executable)}\n".encode())
     await _read_until_done(process)
     process.stdin.write(
         b"-exec-arguments "

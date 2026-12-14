@@ -1,14 +1,14 @@
 import asyncio
 import os
-from subprocess import Popen, PIPE, check_output, check_call
 import sys
+from subprocess import PIPE, Popen, check_call, check_output
 from typing import Any
 
 import pytest
 
-from profila._stats import FinalStats
-from profila._gdb import run_subprocess
 from profila.__main__ import get_stats
+from profila._gdb import run_subprocess
+from profila._stats import FinalStats
 
 
 @pytest.fixture(scope="session")
@@ -70,7 +70,14 @@ def test_jupyter(profila_setup: Any) -> None:
     Test rendering a Jupyter notebook that profiles with profila.
     """
     output = check_output(
-        "jupyter-nbconvert scripts_for_tests/test.ipynb --execute --to markdown --stdout".split(),
+        [
+            "jupyter-nbconvert",
+            "scripts_for_tests/test.ipynb",
+            "--execute",
+            "--to",
+            "markdown",
+            "--stdout",
+        ],
         encoding="utf-8",
     )
     assert "% non-Numba samples" in output

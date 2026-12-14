@@ -4,8 +4,8 @@ Tests for ``profila._render``.
 
 from syrupy.assertion import SnapshotAssertion
 
-from profila._stats import FinalStats
 from profila._render import render_text
+from profila._stats import FinalStats
 
 
 def test_render_text(snapshot: SnapshotAssertion) -> None:

@@ -148,6 +148,11 @@ Instruction-level parallelism, branch mispredictions, SIMD, and the CPU memory c
 
 ## Changelog
 
+### Next version (unreleased)
+
+* Python 3.15 is officially supported (but in practice it already works fine with 0.3.2).
+* Dropped 3.10 support.
+
 ### v0.3.2
 
 * `python -m profila setup` should now work correctly in Conda environments.
